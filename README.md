@@ -331,6 +331,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Music for Programming](https://musicforprogramming.net/latest/) - Curated ambient mixes for focused work.
 - [Pomofocus](https://pomofocus.io/) - Pomodoro timer for desktop and mobile browsers.
 - [Prioritize](https://prioritize.songthamtung.com/) - Drag-and-drop task prioritization boards for product managers.
+- [YayPomo](https://yaypomo.com/) - Free no-signup Pomodoro timer with ambient scenes and lo-fi or rain sound for focused work.
 
 ## Components UI
 
