@@ -226,6 +226,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Cut My Image](https://cutmyimage.com/) - Split any image into rows, columns or a grid in the browser, then download the pieces one by one or as a ZIP.
 - [DevTools](https://devtools.davrapps.dev) - 16 free browser-based tools: JSON formatter, JWT decoder, regex tester, cron builder, and more.
 - [Down for Everyone or Just Me](https://downforeveryoneorjustme.com/) - Check if a website is down globally or only for you.
+- [EAA & ADA Accessibility Checker](https://jwrkh0943-ctrl.github.io/b2b-calc/eaa-ada-accessibility-checker.html) - Paste page source and scan it for 10 WCAG 2.1 AA errors a complaint names first, with the code to replace and an accessibility statement in English, German, French or Spanish.
 - [EncodingBase64](https://encodingbase64.com/) - Base64 encoding and decoding for text, files, images, and URL-safe formats.
 - [FreeKitHub](https://freekithub.com) - Free browser-based image and PDF utilities to compress images under a target KB size, convert HEIC to JPG, and merge, split, or compress PDFs locally so files never leave your device.
 - [FreeToolHub](https://freetoolhub.org) - 190+ free browser-based tools for developers and designers, including image compression, PDF utilities, color tools, and calculators. Everything runs client-side with no uploads or signup.
