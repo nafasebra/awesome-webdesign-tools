@@ -236,6 +236,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Image Aspect Ratio](https://imageaspectratio.com/) - Find a photo's aspect ratio, calculate matching dimensions, and preview square, portrait and widescreen framing in the browser.
 - [Image Landscape Converter](https://image-landscape-converter.vercel.app/) - Rotate portrait photos to landscape orientation in the browser.
 - [Image to ASCII](https://imagetoascii.art/) - Turn images into ASCII art in the browser; adjust character style and width, then copy text or export TXT, PNG, SVG, HTML, or ANSI without uploading the image.
+- [ImageLean Web Image Optimizer](https://imagelean.com/web-image-optimizer) - Generate multiple WebP widths and matching responsive HTML from one image, directly in your browser.
 - [ImageSplit](https://www.imagesplit.online/) - Split images into grids, custom cuts and carousel slides in the browser, then download individual pieces or a ZIP without uploading image files.
 - [ImgTools](https://imgtools.davrapps.dev) - Compress, resize, crop, convert, watermark, and remove backgrounds from images.
 - [JSON Crack](https://jsoncrack.com/editor) - Visualize and explore JSON data.
