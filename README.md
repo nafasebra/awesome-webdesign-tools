@@ -294,6 +294,11 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Webcode Tools](https://webcode.tools/) - Generate common website sections and components.
 - [WhatRuns](https://www.whatruns.com/) - Discover technologies used on any website.
 - [Zapsplat](https://www.zapsplat.com/) - 150,000+ free sound effects for creative projects.
+- [phil.on PDF Compressor](https://philon.site/free-tools/compress-pdf) - Shrink PDFs with qpdf lossless packing plus selective image recompression; text stays searchable and nothing is uploaded.
+- [phil.on Background Remover](https://philon.site/free-tools/background-remover) - Remove image backgrounds on-device with WebGPU/WASM, unlimited and watermark-free.
+- [phil.on Favicon Generator](https://philon.site/free-tools/favicon-generator) - Turn one logo into favicon.ico, Apple touch icons, PWA icons and a web manifest.
+- [phil.on Image Compressor](https://philon.site/free-tools/image-compress) - Batch-compress JPEG, PNG and WebP up to 50 files with MozJPEG and libwebp, no upload.
+- [phil.on Audiogram Studio](https://philon.site/free-tools/audiogram-studio) - Turn podcast clips into square, vertical or widescreen audiogram videos with live waveforms and cover art, exported locally.
 
 ## Learning
 
