@@ -345,6 +345,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [agent-qa](https://github.com/vostride/agent-qa) - Natural-language web and mobile testing with advanced memidex memory and self-improvement.
 - [AISO Tools Audit](https://aisotools.com/audit) - Check whether ChatGPT recommends your tool in its category by running five buying-intent prompts and scoring the mentions.
 - [DeepSeek Chat](https://chat.deepseek.com/) - AI chat assistant for coding and general questions.
+- [DepthMapAI](https://depthmapai.com) - AI image tool that turns a photo into a steerable 16-bit depth map and 3D normal map for laser engraving, CNC relief and Blender displacers; one-time credit packs, no subscription.
 - [DESIGN:OS Studio](https://github.com/jangtrinh/design-os-studio) - Free, source-available interface design tool built in Rust, with a local MCP server that lets AI agents inspect and edit the open file.
 - [Hotpot.ai](https://hotpot.ai/) - AI image editor, generator, and writing tools.
 - [igly.ai](https://igly.ai) - AI image editor for background removal, inpainting, upscaling, and generative fill.
