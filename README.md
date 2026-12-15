@@ -80,10 +80,12 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Color Hunt](https://colorhunt.co/) - Hand-picked color palettes for design and art projects.
 - [Color Palette Earth](https://colorpalettes.earth/) - Daily color palette inspiration from nature.
 - [Color Picker](https://optimize-overseas.github.io/autonomousbot/tools/color-picker.html) - Free online color picker with HEX, RGB, and HSL conversion.
+
 - [Color Slurp](https://colorslurp.com/) - Pick, edit, and copy colors with a color picker for Mac and iOS.
 - [ColorOf](https://colorof.app/) - Color guide for palettes with comparison and accessibility checks.
 - [ColorTools](https://colorpicker.cx/color-picker) - Free browser-based image color picker with a color wheel, palette generator, CSS gradient builder, color converter, and WCAG contrast checker.
 - [Contrast Checker](https://optimize-overseas.github.io/autonomousbot/tools/contrast-checker.html) - Check WCAG color contrast ratios for accessibility compliance.
+- [ColorToolsFree](https://colortoolsfree.pages.dev/) - Free HEX/RGB/HSL converter with palettes and a WCAG contrast checker, no sign-up.
 - [Contrast Fixer](https://artigram.cafeboon.com/p/vdx8b4n) - Type two colors to get the exact WCAG contrast ratio and the nearest color that passes. I built it.
 - [CSS Gradient](https://cssgradient.io/) - Create colorful gradient backgrounds for websites, blogs, and social profiles.
 - [CSS Gradient Generator](https://dailytoolkit.app/tools/css-gradient-generator) - Create CSS gradients with a visual editor and copy code instantly.
