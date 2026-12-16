@@ -28,6 +28,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [3DIcons](https://3dicons.co/) - 1440+ beautifully crafted open-source 3D icons, free for personal and commercial use without attribution.
 - [Boxicons](https://boxicons.com/) - High-quality open source web icons for designers and developers.
 - [Core UI](https://coreui.io/icons/) - Premium-designed free icon set in SVG, JavaScript, and webfont formats.
+- [Crisp UI SVG Icons](https://crisp-svg-icons-300.pages.dev/) - Free live catalog of 300 line SVG icons on a 24px grid: search, preview in any size or colour, and copy as SVG, React (JSX), Vue or HTML.
 - [CSS icons](https://css.gg/app) - App for css.gg icons with custom selection for all pure CSS icons.
 - [Digital nomad icons](https://digitalnomadicons.com/) - Digital nomad themed set of 25 high-resolution flat icons, free to use.
 - [Feather](https://feathericons.com/) - Simply beautiful open source icons.
