@@ -73,6 +73,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 ## Colors
 
 - [antvibe Colors](https://antvibe.dev/en/web-dev/colors) - Browse and copy CSS color codes in HEX, RGB, HSL, and OKLCH filtered by hue, saturation, brightness, and mood.
+- [AuditSeal WCAG Contrast Fixer](https://auditseal.newideas.cc/tools/wcag-contrast-eaa-checker/) - Free browser-local WCAG 2.2 contrast fixer with closest same-hue passing hex suggestions, HTML snippet pre-checks, and EN 301 549 / EAA clause lookup.
 - [Bada55](http://bada55.io/) - Find memorable hex color words for your CSS code.
 - [Color Contrast Checker](https://benjaminolsen.dev/contrast-checker/) - Compare solid text and background colors, preview a color pair, and check WCAG AA and AAA text contrast thresholds.
 - [Color Designer](https://colordesigner.io/tools) - Palette generator, gradient generator, and color name finder.
