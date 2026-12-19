@@ -175,6 +175,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Font Library](https://fontlibrary.dev/) - Open source project to tag and browse Google Fonts.
 - [Font Space](https://www.fontspace.com/) - Free licensed fonts for design projects.
 - [Font Squirrel](https://www.fontsquirrel.com/) - Handpicked free fonts with commercial-use licenses.
+- [Free Bubble Letters](https://freebubbleletters.org/) - Generate printable bubble letter PDFs and layered SVG cut files right in the browser with no sign-up required.
 - [Fontsly](https://fontsly.com/) - Large collection of free fonts browsable by style, type, and author.
 - [Glyphter](https://glyphter.com/) - Create icon fonts by dragging SVGs onto a character grid.
 - [Typescale](https://typescale.com/) - Create typography scales, generate CSS, and find inspiration.
