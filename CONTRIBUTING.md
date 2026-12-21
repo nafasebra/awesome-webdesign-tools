@@ -46,6 +46,18 @@ Each entry follows this format:
 | **Components UI** | Copy-paste UI component libraries |
 | **AI** | AI-powered design and development tools |
 
+## Automated validation
+
+Every pull request is checked automatically. A PR passes only if it meets all of these rules:
+
+- **Only `README.md` is modified** — Do not touch other files.
+- **One new tool per PR** — Add exactly one entry.
+- **Correct format** — Entries must match the documented format exactly.
+- **No removals** — Existing entries cannot be deleted or replaced.
+- **No duplicates** — The tool name and URL must not already exist in the README.
+
+If a check fails, the workflow comments on your PR with the reason. Fix the issue and push again — the checks re-run on each update.
+
 ## Pull request tips
 
 - Keep PRs focused — one tool per PR is easiest to review.
