@@ -320,6 +320,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Shortcode](https://shortcode.dev/) - Useful HTML, CSS, and JavaScript snippets and examples.
 - [SitePoint](https://www.sitepoint.com/) - Web design and development tutorials, courses, and books.
 - [WebCheatSheet](https://webcheatsheet.com/) - Free tutorials and references for PHP, JavaScript, HTML, and SQL.
+- [WebGPU storm clouds](https://anriku-ventures.github.io/webgpu-storm-clouds/?shader=storm-cloud) - Read and download the WGSL shaders that draw a storm cloud and its lightning.
 - [WP Sessions](https://wpsessions.com/) - WordPress video tutorials from industry experts.
 
 ## Good for you
