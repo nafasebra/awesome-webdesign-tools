@@ -16,8 +16,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
-  issues: write
 
 jobs:
 
@@ -27,6 +25,10 @@ jobs:
     if: github.event_name == 'pull_request_target' && github.event.action == 'opened'
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      issues: write
 
     steps:
       - name: Checkout repository
@@ -51,6 +53,11 @@ jobs:
     if: github.event_name == 'pull_request_target'
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: write
 
     steps:
       - name: Checkout repository
@@ -83,12 +90,17 @@ jobs:
         run: node .github/scripts/validate-pr.js
 
 
-  validate-existing:
-    name: Validate All Existing PRs
+  scan-open-prs:
+    name: Scan Open PRs
 
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
 
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
 
     steps:
       - name: Checkout repository
@@ -101,8 +113,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate all open PRs
+      - name: Validate and check conflicts for all open PRs
         env:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node .github/scripts/validate-all-prs.js
+        run: node .github/scripts/scan-open-prs.js
