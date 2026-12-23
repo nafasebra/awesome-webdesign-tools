@@ -22,7 +22,7 @@ const headers = {
 
 function git(args) {
   execFileSync("git", args, {
-    stdio: "inherit",
+    stdio: ["ignore", "ignore", "pipe"],
   });
 }
 
@@ -59,6 +59,29 @@ async function getOpenPRs() {
   return prs;
 }
 
+function describeFailures(checks) {
+  return checks
+    .filter((check) => !check.passed)
+    .map((check) => {
+      let text = `${check.name}: ${check.message}`;
+
+      if (check.details) {
+        const details = Array.isArray(check.details)
+          ? check.details
+          : [check.details];
+        const cleaned = details
+          .map((detail) => String(detail).replace(/\r?\n/g, " ").trim())
+          .filter(Boolean);
+
+        if (cleaned.length > 0) {
+          text += ` (${cleaned.join("; ")})`;
+        }
+      }
+
+      return text;
+    });
+}
+
 async function main() {
   console.log("Fetching open PRs...\n");
 
@@ -72,10 +95,6 @@ async function main() {
     const number = pr.number;
     const base = pr.base.sha;
     const head = pr.head.sha;
-
-    console.log("\n================================");
-    console.log(`Validating PR #${number}`);
-    console.log("================================\n");
 
     try {
       // Fetch the PR source branch.
@@ -98,24 +117,15 @@ async function main() {
       ensureCommit(base);
 
       const result = validatePR(base, head);
+      const reasons = describeFailures(result.checks);
 
-      for (const check of result.checks) {
-        console.log(
-          `[${check.passed ? "PASS" : "FAIL"}] ${check.name}`
-        );
+      if (reasons.length > 0) {
+        console.log(`\nPR #${number} failed:`);
 
-        console.log(`  ${check.message}`);
-
-        if (check.details) {
-          console.log("  Details:", check.details);
+        for (const reason of reasons) {
+          console.log(`  - ${reason}`);
         }
       }
-
-      const passedCount = result.checks.filter((check) => check.passed).length;
-
-      console.log(
-        `Summary: ${passedCount}/${result.checks.length} checks passed.`
-      );
 
       await syncValidationComment({
         token,
@@ -127,12 +137,13 @@ async function main() {
       results.push({
         number,
         passed: result.passed,
+        reasons,
       });
 
     } catch (error) {
       const message = getErrorMessage(error);
 
-      console.error(`Error validating PR #${number}: ${message}`);
+      console.error(`PR #${number} error: ${message}`);
 
       await syncValidationComment({
         token,
@@ -170,7 +181,7 @@ async function main() {
     console.log("\nFailed PRs:");
 
     for (const pr of failed) {
-      console.log(`#${pr.number}`);
+      console.log(`#${pr.number}: ${pr.reasons.join(" | ")}`);
     }
   }
 
@@ -193,13 +204,15 @@ async function main() {
 
   if (failed.length > 0) {
     summary.push("", "### Failed PRs", "");
+
     for (const pr of failed) {
-      summary.push(`- #${pr.number}`);
+      summary.push(`- #${pr.number}: ${pr.reasons.join(" | ")}`);
     }
   }
 
   if (errors.length > 0) {
     summary.push("", "### Errors", "");
+
     for (const pr of errors) {
       summary.push(`- #${pr.number}: ${pr.error}`);
     }
@@ -210,8 +223,6 @@ async function main() {
   if (failed.length > 0 || errors.length > 0) {
     process.exit(1);
   }
-
-  console.log("\nAll PRs passed validation!");
 }
 
 main().catch((error) => {
