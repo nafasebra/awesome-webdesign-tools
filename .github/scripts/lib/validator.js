@@ -1,7 +1,9 @@
 const { execFileSync } = require("child_process");
 
 const ENTRY_PATTERN =
-  /^\+\s*[-*]\s+\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\s+-\s+.+$/;
+  /^\s*[-*]\s+\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)\s+-\s+(.+)$/;
+
+const EMOJI_PATTERN = /\p{Extended_Pictographic}/u;
 
 const ANY_LINK_PATTERN =
   /^\s*[-*]\s+\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/;
@@ -94,17 +96,17 @@ function getDiffEntries(base, head) {
     if (line.startsWith("+++") || line.startsWith("---")) continue;
 
     if (line.startsWith("+")) {
-      const match = line.match(ENTRY_PATTERN);
+      const content = line.slice(1);
+      const match = content.match(ENTRY_PATTERN);
 
       if (match) {
         addedEntries.push({
           name: match[1].trim(),
           url: match[2].trim(),
+          description: match[3].trim(),
         });
         continue;
       }
-
-      const content = line.slice(1);
 
       if (LIST_ITEM_PATTERN.test(content)) {
         invalidAdded.push(content.trim());
@@ -117,7 +119,20 @@ function getDiffEntries(base, head) {
       const content = line.slice(1);
 
       if (LIST_ITEM_PATTERN.test(content)) {
-        removedEntries.push(content.trim());
+        const match = content.match(ENTRY_PATTERN);
+
+        if (match) {
+          removedEntries.push({
+            name: match[1].trim(),
+            url: match[2].trim(),
+            description: match[3].trim(),
+            raw: content.trim(),
+          });
+        } else {
+          removedEntries.push({
+            raw: content.trim(),
+          });
+        }
       }
     }
   }
@@ -159,6 +174,46 @@ function normalizeUrl(url) {
   return url.trim().toLowerCase().replace(/\/+$/, "");
 }
 
+function pairUpdates(addedEntries, removedEntries) {
+  const matchedAdded = new Set();
+  const matchedRemoved = new Set();
+  const updates = [];
+
+  for (
+    let removedIndex = 0;
+    removedIndex < removedEntries.length;
+    removedIndex++
+  ) {
+    const removed = removedEntries[removedIndex];
+
+    if (!removed.url) continue;
+
+    const addedIndex = addedEntries.findIndex(
+      (entry, index) =>
+        !matchedAdded.has(index) &&
+        normalizeUrl(entry.url) === normalizeUrl(removed.url)
+    );
+
+    if (addedIndex === -1) continue;
+
+    matchedAdded.add(addedIndex);
+    matchedRemoved.add(removedIndex);
+
+    updates.push({
+      before: removed,
+      after: addedEntries[addedIndex],
+    });
+  }
+
+  return {
+    updates,
+    newEntries: addedEntries.filter((_, index) => !matchedAdded.has(index)),
+    unpairedRemovals: removedEntries.filter(
+      (_, index) => !matchedRemoved.has(index)
+    ),
+  };
+}
+
 function validateFiles(files) {
   const invalidFiles = files.filter(
     (file) => file !== "README.md"
@@ -185,15 +240,15 @@ function validateEntryFormat(invalidAdded, removedEntries) {
     details.push(`Invalid added entry: ${line}`);
   }
 
-  for (const line of removedEntries) {
-    details.push(`Removed entry: ${line}`);
+  for (const entry of removedEntries) {
+    details.push(`Removed entry: ${entry.raw}`);
   }
 
   if (details.length > 0) {
     return {
       passed: false,
       message:
-        "Added entries must use the documented format and existing entries cannot be removed.",
+        "Added entries must use the documented format and existing entries cannot be removed or replaced.",
       details,
     };
   }
@@ -204,21 +259,35 @@ function validateEntryFormat(invalidAdded, removedEntries) {
   };
 }
 
-function validateEntryCount(entries, invalidAdded) {
-  if (entries.length !== 1) {
+function validateEntryCount(newEntries, updates, invalidAdded) {
+  const totalChanges = newEntries.length + updates.length;
+
+  if (totalChanges !== 1) {
+    const details = [
+      ...newEntries,
+      ...updates.map((update) => update.after),
+    ];
+
     return {
       passed: false,
       message:
-        entries.length === 0
-          ? "No valid new tool entry detected."
-          : "Only one new tool is allowed per PR.",
-      details: invalidAdded.length > 0 ? invalidAdded : entries,
+        totalChanges === 0
+          ? "No valid new or updated tool entry detected."
+          : "Only one tool addition or update is allowed per PR.",
+      details: invalidAdded.length > 0 ? invalidAdded : details,
+    };
+  }
+
+  if (updates.length === 1) {
+    return {
+      passed: true,
+      message: `One tool update detected: ${updates[0].after.name}`,
     };
   }
 
   return {
     passed: true,
-    message: `One new tool detected: ${entries[0].name}`,
+    message: `One new tool detected: ${newEntries[0].name}`,
   };
 }
 
@@ -465,11 +534,69 @@ function validateLinks(entries) {
   };
 }
 
+function validateDescription(entries) {
+  if (entries.length === 0) {
+    return {
+      passed: true,
+      message: "No new or updated tool entries to check description style.",
+    };
+  }
+
+  const details = [];
+
+  for (const entry of entries) {
+    const description = entry.description || "";
+
+    if (EMOJI_PATTERN.test(description)) {
+      details.push(`${entry.name} description must not contain emojis.`);
+    }
+
+    if (!/^[A-Z0-9]/.test(description)) {
+      details.push(
+        `${entry.name} description must start with a capital letter (sentence case).`
+      );
+    }
+
+    if (!description.endsWith(".")) {
+      details.push(`${entry.name} description must end with a period.`);
+    }
+  }
+
+  if (details.length > 0) {
+    return {
+      passed: false,
+      message:
+        "Descriptions must be one concise sentence in sentence case, ending with a period, with no emojis.",
+      details,
+    };
+  }
+
+  return {
+    passed: true,
+    message: "Descriptions follow the documented sentence style.",
+  };
+}
+
 function validatePR(base, head) {
   const files = getChangedFiles(base, head);
 
   const { addedEntries, invalidAdded, removedEntries } =
     getDiffEntries(base, head);
+
+  const { updates, newEntries, unpairedRemovals } = pairUpdates(
+    addedEntries,
+    removedEntries
+  );
+
+  const alphabeticalEntries = [
+    ...newEntries,
+    ...updates
+      .filter(
+        (update) =>
+          normalizeName(update.before.name) !== normalizeName(update.after.name)
+      )
+      .map((update) => update.after),
+  ];
 
   const checks = [
     {
@@ -478,15 +605,15 @@ function validatePR(base, head) {
     },
     {
       name: "Entry format",
-      ...validateEntryFormat(invalidAdded, removedEntries),
+      ...validateEntryFormat(invalidAdded, unpairedRemovals),
     },
     {
-      name: "New tool count",
-      ...validateEntryCount(addedEntries, invalidAdded),
+      name: "Entry count",
+      ...validateEntryCount(newEntries, updates, invalidAdded),
     },
     {
       name: "Duplicate entries",
-      ...validateDuplicates(addedEntries, base),
+      ...validateDuplicates(newEntries, base),
     },
     {
       name: "Category placement",
@@ -494,11 +621,15 @@ function validatePR(base, head) {
     },
     {
       name: "Alphabetical order",
-      ...validateAlphabeticalOrder(addedEntries, head),
+      ...validateAlphabeticalOrder(alphabeticalEntries, head),
     },
     {
       name: "Link quality",
       ...validateLinks(addedEntries),
+    },
+    {
+      name: "Description style",
+      ...validateDescription(addedEntries),
     },
   ];
 

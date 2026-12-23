@@ -21,11 +21,10 @@ Each entry follows this format:
 ### Before you open a PR
 
 - [ ] I modified only `README.md`.
-- [ ] I added exactly one new tool.
+- [ ] I added one new tool or fixed one existing entry.
 - [ ] The entry follows the documented format.
-- [ ] The tool is in the correct category section.
-- [ ] The entry is in alphabetical order within its section.
-- [ ] The tool name and URL are not already listed.
+- [ ] New tools are in the correct category section and in alphabetical order.
+- [ ] The tool name and URL are not already listed (for new tools).
 - [ ] The link is the official URL, without shorteners or tracking parameters.
 
 ### Guidelines
@@ -63,13 +62,14 @@ Use the exact section names above, and place each tool in the single best-fittin
 Every pull request is checked automatically. A PR passes only if it meets all of these rules:
 
 - **Only `README.md` is modified** — Do not touch other files.
-- **One new tool per PR** — Add exactly one entry.
+- **One entry per PR** — Add exactly one new tool, or fix one existing tool entry.
 - **Correct format** — Entries must match the documented format exactly.
-- **No removals** — Existing entries cannot be deleted or replaced.
-- **No duplicates** — The tool name and URL must not already exist in the README.
+- **No deletions** — Existing entries cannot be deleted or have their URL replaced. Small name or description fixes must keep the same URL.
+- **No duplicates** — A new tool's name and URL must not already exist in the README.
 - **Valid category** — The entry must be placed under one of the listed category sections.
 - **Alphabetical order** — The entry must be placed in alphabetical order within its section.
 - **Clean links** — The URL must be the official link, without URL shorteners or tracking/affiliate parameters.
+- **Description style** — One concise sentence in sentence case, ending with a period, without emojis or marketing copy.
 
 If a check fails, the workflow comments on your PR with the reason. Fix the issue and push again — the checks re-run on each update. Open PRs are also revalidated daily.
 
@@ -79,7 +79,7 @@ If your PR conflicts with `main`, the workflow adds a `conflicts` label and comm
 
 ## Pull request tips
 
-- Keep PRs focused — one tool per PR is easiest to review.
+- Keep PRs focused — one new tool or one fix per PR is easiest to review.
 - Use a descriptive title, e.g. `Add Color Forge to Colors`.
 - If you maintain the tool you're adding, mention it in the PR description. Purely promotional submissions may be closed.
 - Maintainers may reword descriptions, move entries, or close low-quality submissions.
