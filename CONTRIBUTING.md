@@ -23,7 +23,7 @@ Each entry follows this format:
 - [ ] I modified only `README.md`.
 - [ ] I added one new tool or fixed one existing entry.
 - [ ] The entry follows the documented format.
-- [ ] New tools are in the correct category section and in alphabetical order.
+- [ ] New tools are in the correct category section.
 - [ ] The tool name and URL are not already listed (for new tools).
 - [ ] The link is the official URL, without shorteners or tracking parameters.
 
@@ -36,7 +36,6 @@ Each entry follows this format:
 - **English only** — The tool, including its interface, name, and description, must be in English.
 - **Right category** — Place the entry in the most fitting section. If you're unsure, mention it in your PR.
 - **No duplicates** — Search the README first to make sure the tool isn't already listed.
-- **Alphabetical order** — Within each section, keep entries sorted alphabetically by tool name.
 
 ### Categories
 
@@ -67,7 +66,6 @@ Every pull request is checked automatically. A PR passes only if it meets all of
 - **No deletions** — Existing entries cannot be deleted or have their URL replaced. Small name or description fixes must keep the same URL.
 - **No duplicates** — A new tool's name and URL must not already exist in the README.
 - **Valid category** — The entry must be placed under one of the listed category sections.
-- **Alphabetical order** — The entry must be placed in alphabetical order within its section.
 - **Clean links** — The URL must be the official link, without URL shorteners or tracking/affiliate parameters.
 - **Description style** — One concise sentence in sentence case, ending with a period, without emojis or marketing copy.
 

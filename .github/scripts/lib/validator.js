@@ -337,10 +337,6 @@ function getReadmeAtHead(head) {
   }
 }
 
-function normalizeName(name) {
-  return name.trim().toLowerCase();
-}
-
 function sameEntry(a, b) {
   return normalizeUrl(a.url) === normalizeUrl(b.url);
 }
@@ -422,58 +418,6 @@ function validateCategory(entries, head) {
   return {
     passed: true,
     message: "New tools are in valid category sections.",
-  };
-}
-
-function validateAlphabeticalOrder(entries, head) {
-  if (entries.length === 0) {
-    return {
-      passed: true,
-      message: "No new tool entries to check for alphabetical order.",
-    };
-  }
-
-  const sections = parseSections(getReadmeAtHead(head));
-  const details = [];
-
-  for (const entry of entries) {
-    const section = findSectionForEntry(sections, entry);
-
-    if (!section) continue;
-
-    const index = section.entries.findIndex((existing) =>
-      sameEntry(existing, entry)
-    );
-
-    const name = normalizeName(entry.name);
-    const previous = section.entries[index - 1];
-    const next = section.entries[index + 1];
-
-    if (previous && normalizeName(previous.name) > name) {
-      details.push(
-        `${entry.name} should be placed before ${previous.name}.`
-      );
-    }
-
-    if (next && normalizeName(next.name) < name) {
-      details.push(
-        `${entry.name} should be placed after ${next.name}.`
-      );
-    }
-  }
-
-  if (details.length > 0) {
-    return {
-      passed: false,
-      message:
-        "Entries must stay in alphabetical order within their section.",
-      details,
-    };
-  }
-
-  return {
-    passed: true,
-    message: "New tools are in alphabetical order.",
   };
 }
 
@@ -588,16 +532,6 @@ function validatePR(base, head) {
     removedEntries
   );
 
-  const alphabeticalEntries = [
-    ...newEntries,
-    ...updates
-      .filter(
-        (update) =>
-          normalizeName(update.before.name) !== normalizeName(update.after.name)
-      )
-      .map((update) => update.after),
-  ];
-
   const checks = [
     {
       name: "Modified files",
@@ -618,10 +552,6 @@ function validatePR(base, head) {
     {
       name: "Category placement",
       ...validateCategory(addedEntries, head),
-    },
-    {
-      name: "Alphabetical order",
-      ...validateAlphabeticalOrder(alphabeticalEntries, head),
     },
     {
       name: "Link quality",
