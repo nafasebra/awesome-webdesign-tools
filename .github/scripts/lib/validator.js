@@ -233,32 +233,6 @@ function validateFiles(files) {
   };
 }
 
-function validateEntryFormat(invalidAdded, removedEntries) {
-  const details = [];
-
-  for (const line of invalidAdded) {
-    details.push(`Invalid added entry: ${line}`);
-  }
-
-  for (const entry of removedEntries) {
-    details.push(`Removed entry: ${entry.raw}`);
-  }
-
-  if (details.length > 0) {
-    return {
-      passed: false,
-      message:
-        "Added entries must use the documented format and existing entries cannot be removed or replaced.",
-      details,
-    };
-  }
-
-  return {
-    passed: true,
-    message: "All changed entries use the documented format.",
-  };
-}
-
 function validateEntryCount(newEntries, updates, invalidAdded) {
   const totalChanges = newEntries.length + updates.length;
 
@@ -527,7 +501,7 @@ function validatePR(base, head) {
   const { addedEntries, invalidAdded, removedEntries } =
     getDiffEntries(base, head);
 
-  const { updates, newEntries, unpairedRemovals } = pairUpdates(
+  const { updates, newEntries } = pairUpdates(
     addedEntries,
     removedEntries
   );
@@ -536,10 +510,6 @@ function validatePR(base, head) {
     {
       name: "Modified files",
       ...validateFiles(files),
-    },
-    {
-      name: "Entry format",
-      ...validateEntryFormat(invalidAdded, unpairedRemovals),
     },
     {
       name: "Entry count",

@@ -62,8 +62,6 @@ Every pull request is checked automatically. A PR passes only if it meets all of
 
 - **Only `README.md` is modified** — Do not touch other files.
 - **One entry per PR** — Add exactly one new tool, or fix one existing tool entry.
-- **Correct format** — Entries must match the documented format exactly.
-- **No deletions** — Existing entries cannot be deleted or have their URL replaced. Small name or description fixes must keep the same URL.
 - **No duplicates** — A new tool's name and URL must not already exist in the README.
 - **Valid category** — The entry must be placed under one of the listed category sections.
 - **Clean links** — The URL must be the official link, without URL shorteners or tracking/affiliate parameters.
