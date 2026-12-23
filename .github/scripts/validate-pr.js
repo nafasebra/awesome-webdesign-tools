@@ -1,5 +1,10 @@
 const { validatePR } = require("./lib/validator");
 const { syncValidationComment } = require("./lib/pr-comment");
+const {
+  getErrorMessage,
+  formatResult,
+  appendStepSummary,
+} = require("./lib/validation-summary");
 
 const base = process.env.BASE_SHA;
 const head = process.env.HEAD_SHA;
@@ -28,6 +33,8 @@ async function main() {
       console.log();
     }
 
+    const passedCount = result.checks.filter((check) => check.passed).length;
+
     await syncValidationComment({
       token: process.env.GITHUB_TOKEN,
       repository: process.env.GITHUB_REPOSITORY,
@@ -35,15 +42,38 @@ async function main() {
       result,
     });
 
+    appendStepSummary(formatResult(result, "## PR Validation"));
+
     if (!result.passed) {
-      console.error("PR validation failed.");
+      console.error(
+        `PR validation failed: ${passedCount}/${result.checks.length} checks passed.`
+      );
       process.exitCode = 1;
       return;
     }
 
-    console.log("PR validation passed!");
+    console.log(
+      `PR validation passed: ${passedCount}/${result.checks.length} checks passed.`
+    );
   } catch (error) {
-    console.error("Validation error:", error.message);
+    const message = getErrorMessage(error);
+    const result = {
+      passed: false,
+      checks: [],
+      error: message,
+    };
+
+    console.error(`Error: ${message}`);
+
+    await syncValidationComment({
+      token: process.env.GITHUB_TOKEN,
+      repository: process.env.GITHUB_REPOSITORY,
+      prNumber: process.env.PR_NUMBER,
+      result,
+    });
+
+    appendStepSummary(formatResult(result, "## PR Validation"));
+
     process.exitCode = 1;
   }
 }

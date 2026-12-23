@@ -1,6 +1,10 @@
 const { execFileSync } = require("child_process");
 const { validatePR } = require("./lib/validator");
 const { syncValidationComment } = require("./lib/pr-comment");
+const {
+  getErrorMessage,
+  appendStepSummary,
+} = require("./lib/validation-summary");
 
 const token = process.env.GITHUB_TOKEN;
 const repository = process.env.GITHUB_REPOSITORY;
@@ -107,6 +111,12 @@ async function main() {
         }
       }
 
+      const passedCount = result.checks.filter((check) => check.passed).length;
+
+      console.log(
+        `Summary: ${passedCount}/${result.checks.length} checks passed.`
+      );
+
       await syncValidationComment({
         token,
         repository,
@@ -120,18 +130,32 @@ async function main() {
       });
 
     } catch (error) {
-      console.error(`Error validating PR #${number}:`);
-      console.error(error.message);
+      const message = getErrorMessage(error);
+
+      console.error(`Error validating PR #${number}: ${message}`);
+
+      await syncValidationComment({
+        token,
+        repository,
+        prNumber: number,
+        result: {
+          passed: false,
+          checks: [],
+          error: message,
+        },
+      });
 
       results.push({
         number,
         passed: false,
+        error: message,
       });
     }
   }
 
-  const passed = results.filter((r) => r.passed);
-  const failed = results.filter((r) => !r.passed);
+  const passed = results.filter((r) => r.passed && !r.error);
+  const failed = results.filter((r) => !r.passed && !r.error);
+  const errors = results.filter((r) => r.error);
 
   console.log("\n================================");
   console.log("VALIDATION SUMMARY");
@@ -140,6 +164,7 @@ async function main() {
   console.log(`Total: ${results.length}`);
   console.log(`Passed: ${passed.length}`);
   console.log(`Failed: ${failed.length}`);
+  console.log(`Errors: ${errors.length}`);
 
   if (failed.length > 0) {
     console.log("\nFailed PRs:");
@@ -147,7 +172,42 @@ async function main() {
     for (const pr of failed) {
       console.log(`#${pr.number}`);
     }
+  }
 
+  if (errors.length > 0) {
+    console.log("\nPRs with errors:");
+
+    for (const pr of errors) {
+      console.log(`#${pr.number}: ${pr.error}`);
+    }
+  }
+
+  const summary = [
+    "## PR Validation Summary",
+    "",
+    `- Total: ${results.length}`,
+    `- Passed: ${passed.length}`,
+    `- Failed: ${failed.length}`,
+    `- Errors: ${errors.length}`,
+  ];
+
+  if (failed.length > 0) {
+    summary.push("", "### Failed PRs", "");
+    for (const pr of failed) {
+      summary.push(`- #${pr.number}`);
+    }
+  }
+
+  if (errors.length > 0) {
+    summary.push("", "### Errors", "");
+    for (const pr of errors) {
+      summary.push(`- #${pr.number}: ${pr.error}`);
+    }
+  }
+
+  appendStepSummary(summary.join("\n"));
+
+  if (failed.length > 0 || errors.length > 0) {
     process.exit(1);
   }
 

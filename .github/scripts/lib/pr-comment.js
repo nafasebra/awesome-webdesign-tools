@@ -65,20 +65,45 @@ function formatDetails(details) {
     .filter(Boolean);
 }
 
+function formatError(error) {
+  const message =
+    error && error.message ? error.message : String(error || "Unknown error");
+
+  return formatDetails(message).join(" ") || "Unknown error";
+}
+
+function buildErrorComment(repository, error) {
+  return [
+    MARKER,
+    "### ❌ Error",
+    "",
+    "PR validation could not complete.",
+    "",
+    `**What happened:** ${formatError(error)}`,
+    "",
+    `📖 See [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md) for the contribution rules.`,
+  ].join("\n");
+}
+
 function buildFailureComment(repository, result) {
-  const failedChecks = result.checks.filter((check) => !check.passed);
+  const checks = Array.isArray(result.checks) ? result.checks : [];
+  const failedCount = checks.filter((check) => !check.passed).length;
   const lines = [
     MARKER,
     "### ❌ PR validation failed",
+    "",
+    `${failedCount} of ${checks.length} checks failed.`,
     "",
     "Thanks for contributing! Please fix the following issues and push again: 🛠️",
     "",
   ];
 
-  for (const check of failedChecks) {
-    lines.push(`- **${check.name}** — ${check.message}`);
+  for (const check of checks) {
+    const status = check.passed ? "✅" : "❌";
 
-    if (check.details) {
+    lines.push(`- ${status} **${check.name}** — ${check.message}`);
+
+    if (!check.passed && check.details) {
       for (const detail of formatDetails(check.details)) {
         lines.push(`  - \`${detail}\``);
       }
@@ -119,7 +144,9 @@ async function syncValidationComment({ token, repository, prNumber, result }) {
       return;
     }
 
-    const body = buildFailureComment(repository, result);
+    const body = result.error
+      ? buildErrorComment(repository, result.error)
+      : buildFailureComment(repository, result);
 
     if (existing.length > 0) {
       const [first, ...rest] = existing;
