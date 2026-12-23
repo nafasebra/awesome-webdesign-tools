@@ -69,9 +69,9 @@ function buildFailureComment(repository, result) {
   const failedChecks = result.checks.filter((check) => !check.passed);
   const lines = [
     MARKER,
-    "### PR validation failed",
+    "### ❌ PR validation failed",
     "",
-    "Thanks for contributing! Please fix the following issues and push again:",
+    "Thanks for contributing! Please fix the following issues and push again: 🛠️",
     "",
   ];
 
@@ -87,7 +87,7 @@ function buildFailureComment(repository, result) {
 
   lines.push(
     "",
-    `See [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md) for the contribution rules.`
+    `📖 See [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md) for the contribution rules.`
   );
 
   return lines.join("\n");
@@ -174,11 +174,11 @@ async function syncWelcomeComment({ token, repository, prNumber }) {
 
     const body = [
       WELCOME_MARKER,
-      "Thanks for contributing!",
+      "Thanks for contributing! 🎉",
       "",
-      `Your PR has been received and automated validation is running now. Please make sure your change follows [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md).`,
+      `🔍 Your PR has been received and automated validation is running now. Please make sure your change follows [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md).`,
       "",
-      "We'll review your PR soon.",
+      "We'll review your PR soon. 🚀",
     ].join("\n");
 
     await request(token, repository, `/issues/${prNumber}/comments`, {

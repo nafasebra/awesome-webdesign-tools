@@ -92,15 +92,15 @@ async function hasLabel(number) {
 
 async function notifyContributor(number) {
   const message = `
-Hi! Thanks for contributing to Awesome Web Design Tools.
+👋 Hi! Thanks for contributing to Awesome Web Design Tools.
 
-Your PR currently has merge conflicts with the main branch.
+⚠️ Your PR currently has merge conflicts with the main branch.
 
-Please resolve the conflicts and update your PR.
+🔧 Please resolve the conflicts and update your PR.
 
-We'll automatically close PRs that remain conflicted for 7 days. You can reopen your PR after resolving the conflicts.
+⏳ We'll automatically close PRs that remain conflicted for 7 days. You can reopen your PR after resolving the conflicts.
 
-Thanks for contributing!
+Thanks for contributing! 🙌
 `;
 
   await request(`/issues/${number}/comments`, {
@@ -151,11 +151,11 @@ async function closePR(number) {
 
 async function notifyAutoClosed(number) {
   const message = `
-This PR has had merge conflicts for ${CONFLICT_AUTO_CLOSE_DAYS} days, so it has been closed automatically.
+⏰ This PR has had merge conflicts for ${CONFLICT_AUTO_CLOSE_DAYS} days, so it has been closed automatically.
 
-If you'd still like to contribute, resolve the conflicts and reopen the PR, or open a new PR with your change.
+✅ If you'd still like to contribute, resolve the conflicts and reopen the PR, or open a new PR with your change.
 
-Thanks for contributing!
+Thanks for contributing! 🙌
 `;
 
   await request(`/issues/${number}/comments`, {
