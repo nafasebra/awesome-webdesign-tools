@@ -21,6 +21,30 @@ permissions:
 
 jobs:
 
+  welcome-contributor:
+    name: Welcome Contributor
+
+    if: github.event_name == 'pull_request_target' && github.event.action == 'opened'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Post welcome comment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node .github/scripts/welcome-pr.js
+
+
   validate-incoming:
     name: Validate Incoming PR
 

@@ -1,4 +1,5 @@
 const MARKER = "<!-- awesome-webdesign-tools-pr-validation -->";
+const WELCOME_MARKER = "<!-- awesome-webdesign-tools-welcome -->";
 const BOT_LOGIN = "github-actions[bot]";
 
 async function request(token, repository, endpoint, options = {}) {
@@ -27,7 +28,7 @@ async function request(token, repository, endpoint, options = {}) {
   return response.json();
 }
 
-async function getExistingComments(token, repository, prNumber) {
+async function getExistingComments(token, repository, prNumber, marker) {
   const comments = [];
 
   for (let page = 1; ; page++) {
@@ -47,7 +48,7 @@ async function getExistingComments(token, repository, prNumber) {
       comment.user &&
       comment.user.login === BOT_LOGIN &&
       typeof comment.body === "string" &&
-      comment.body.includes(MARKER)
+      comment.body.includes(marker)
   );
 }
 
@@ -98,7 +99,12 @@ async function syncValidationComment({ token, repository, prNumber, result }) {
   }
 
   try {
-    const existing = await getExistingComments(token, repository, prNumber);
+    const existing = await getExistingComments(
+      token,
+      repository,
+      prNumber,
+      MARKER
+    );
 
     if (result.passed) {
       for (const comment of existing) {
@@ -149,6 +155,42 @@ async function syncValidationComment({ token, repository, prNumber, result }) {
   }
 }
 
+async function syncWelcomeComment({ token, repository, prNumber }) {
+  if (!token || !repository || !prNumber) {
+    return;
+  }
+
+  try {
+    const existing = await getExistingComments(
+      token,
+      repository,
+      prNumber,
+      WELCOME_MARKER
+    );
+
+    if (existing.length > 0) {
+      return;
+    }
+
+    const body = [
+      WELCOME_MARKER,
+      "Thanks for contributing!",
+      "",
+      `Your PR has been received and automated validation is running now. Please make sure your change follows [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md).`,
+      "",
+      "We'll review your PR soon.",
+    ].join("\n");
+
+    await request(token, repository, `/issues/${prNumber}/comments`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    });
+  } catch (error) {
+    console.error(`Warning: could not post welcome comment: ${error.message}`);
+  }
+}
+
 module.exports = {
   syncValidationComment,
+  syncWelcomeComment,
 };
