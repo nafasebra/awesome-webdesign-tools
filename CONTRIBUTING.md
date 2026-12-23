@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping grow this list! Contributions are welcome — whether you're adding a tool, fixing a typo, or improving a description.
+Thanks for helping grow this list! Contributions are welcome — whether you're adding a tool, fixing a typo, or improving a description. Please also follow the spirit of the [Awesome Manifesto](https://awesome.re).
 
 ## How to contribute
 
@@ -8,7 +8,7 @@ Thanks for helping grow this list! Contributions are welcome — whether you're 
 2. Create a branch for your change.
 3. Edit `README.md` with your addition or fix.
 4. Open a [Pull Request](https://github.com/nafasebra/awesome-webdesign-tools/compare) with a clear title and short description.
-5. Found a bug or broken link? [Open an issue](https://github.com/nafasebra/awesome-webdesign-tools/issues/new) instead.
+5. Use a PR for new tools and small fixes such as typos. For existing tools that are broken, outdated, or should be removed, [open an issue](https://github.com/nafasebra/awesome-webdesign-tools/issues/new) instead.
 
 ## Adding a tool
 
@@ -18,13 +18,23 @@ Each entry follows this format:
 - [Tool Name](https://example.com) - Short description of what it does and why it's useful.
 ```
 
+### Before you open a PR
+
+- [ ] I modified only `README.md`.
+- [ ] I added exactly one new tool.
+- [ ] The entry follows the documented format.
+- [ ] The tool is in the correct category section.
+- [ ] The entry is in alphabetical order within its section.
+- [ ] The tool name and URL are not already listed.
+- [ ] The link is the official URL, without shorteners or tracking parameters.
+
 ### Guidelines
 
 - **Relevant** — The tool should be useful for web designers or developers (icons, colors, layouts, CSS, fonts, utilities, learning resources, AI tools, etc.).
 - **Working link** — Use the tool's official URL. Avoid shorteners or affiliate links.
 - **Test your tool** — If you're submitting your own tool, make sure it works correctly and is free of bugs.
-- **Clear description** — One sentence is enough. Focus on what the tool does, not marketing copy.
-- **Use English language** — The tool, including its interface, name, and description, must be in English.
+- **Clear description** — One concise sentence in sentence case, ending with a period. Describe what the tool does rather than using hype, marketing copy, or emojis.
+- **English only** — The tool, including its interface, name, and description, must be in English.
 - **Right category** — Place the entry in the most fitting section. If you're unsure, mention it in your PR.
 - **No duplicates** — Search the README first to make sure the tool isn't already listed.
 - **Alphabetical order** — Within each section, keep entries sorted alphabetically by tool name.
@@ -46,6 +56,8 @@ Each entry follows this format:
 | **Components UI** | Copy-paste UI component libraries |
 | **AI** | AI-powered design and development tools |
 
+Use the exact section names above, and place each tool in the single best-fitting section.
+
 ## Automated validation
 
 Every pull request is checked automatically. A PR passes only if it meets all of these rules:
@@ -59,17 +71,22 @@ Every pull request is checked automatically. A PR passes only if it meets all of
 - **Alphabetical order** — The entry must be placed in alphabetical order within its section.
 - **Clean links** — The URL must be the official link, without URL shorteners or tracking/affiliate parameters.
 
-If a check fails, the workflow comments on your PR with the reason. Fix the issue and push again — the checks re-run on each update.
+If a check fails, the workflow comments on your PR with the reason. Fix the issue and push again — the checks re-run on each update. Open PRs are also revalidated daily.
+
+## Merge conflicts
+
+If your PR conflicts with `main`, the workflow adds a `conflicts` label and comments on your PR. Resolve the conflicts and push — the label is removed once your PR is clean. PRs that remain conflicted for 7 days are closed automatically and can be reopened after resolving the conflicts.
 
 ## Pull request tips
 
 - Keep PRs focused — one tool per PR is easiest to review.
 - Use a descriptive title, e.g. `Add Color Forge to Colors`.
-- If you're adding your own project, that's fine — just make sure it genuinely fits the list and isn't purely promotional.
+- If you maintain the tool you're adding, mention it in the PR description. Purely promotional submissions may be closed.
+- Maintainers may reword descriptions, move entries, or close low-quality submissions.
 
 ## Code of conduct
 
-Be respectful and constructive in issues and pull requests. Spam, low-quality submissions, and unrelated self-promotion will be closed.
+Be respectful and constructive in issues and pull requests. Harassment, discrimination, and abusive behavior will not be tolerated. Spam, low-quality submissions, and unrelated self-promotion will be closed.
 
 ---
 
