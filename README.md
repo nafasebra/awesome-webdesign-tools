@@ -348,6 +348,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [DESIGN:OS Studio](https://github.com/jangtrinh/design-os-studio) - Free, source-available interface design tool built in Rust, with a local MCP server that lets AI agents inspect and edit the open file.
 - [Hotpot.ai](https://hotpot.ai/) - AI image editor, generator, and writing tools.
 - [igly.ai](https://igly.ai) - AI image editor for background removal, inpainting, upscaling, and generative fill.
+- [InstantSite](https://tryinstantsite.com/) - AI-assisted website builder that creates an editable small-business draft from public business information, with a free preview and owner review before publishing.
 - [Image to Layer](https://image2layers.org/) - AI splits a flat JPG, PNG or WebP into editable transparent layers with the hidden background filled in and exports a layered PSD; the single-layer PSD converter is free and runs in the browser.
 - [Image Translate AI](https://imagetranslateai.org/) - Translate text in images across 200+ languages while preserving layout.
 - [LogNorm](https://lognorm.com) - Crawls a website, ranks SEO and AI-visibility issues, and hands the fixes to AI agents (Claude Code, Codex, Cursor) over MCP.
