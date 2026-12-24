@@ -256,6 +256,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Password Generator](https://dailytoolkit.app/tools/password-generator) - Generate strong, random passwords with customizable length and character sets.
 - [pic2svg](https://pic2svg.com/) - Convert PNG/JPG images to editable SVG vectors with a side-by-side trace preview (vtracer engine); trace and preview are free, file downloads are part of the Pro tier.
 - [Pic2Vector](https://pic2vector.com/) - Convert PNG/JPG/WebP images to color-layered SVG in the browser (vtracer compiled to WebAssembly); images are not uploaded and the SVG download is free with no watermark.
+- [Picslimly](https://picslimly.com/) - Free, zero-upload browser image toolkit (exact-KB compression, PNG/WebP/SVG optimization, watermark remover, and photo-to-transparent-PNG signature maker).
 - [Pixelate Image](https://www.pixelateimage.co/) - Pixelate images instantly in the browser.
 - [PicReviver](https://picreviver.com) - Restore and colorize old or damaged photos, no account needed.
 - [ProtoPeek](https://protopeek.shreyam1008.com.np/) - Local Go workbench with a browser interface for inspecting HTTP and gRPC services.
