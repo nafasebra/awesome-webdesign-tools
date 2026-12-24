@@ -6,6 +6,22 @@ function getErrorMessage(error) {
   return "Unknown error";
 }
 
+function formatDetail(detail) {
+  if (detail && typeof detail === "object") {
+    if (typeof detail.name === "string" && typeof detail.url === "string") {
+      return `${detail.name} (${detail.url})`;
+    }
+
+    try {
+      return JSON.stringify(detail);
+    } catch {
+      return String(detail);
+    }
+  }
+
+  return String(detail);
+}
+
 function formatResult(result, heading = "###") {
   if (result.error) {
     return [
@@ -34,7 +50,7 @@ function formatResult(result, heading = "###") {
         : [check.details];
 
       for (const detail of details) {
-        lines.push(`  - ${String(detail).replace(/\r?\n/g, " ").trim()}`);
+        lines.push(`  - ${formatDetail(detail).replace(/\r?\n/g, " ").trim()}`);
       }
     }
   }
@@ -52,6 +68,7 @@ function appendStepSummary(markdown) {
 
 module.exports = {
   getErrorMessage,
+  formatDetail,
   formatResult,
   appendStepSummary,
 };

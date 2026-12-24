@@ -1,3 +1,5 @@
+const { formatDetail } = require("./validation-summary");
+
 const MARKER = "<!-- awesome-webdesign-tools-pr-validation -->";
 const WELCOME_MARKER = "<!-- awesome-webdesign-tools-welcome -->";
 const BOT_LOGIN = "github-actions[bot]";
@@ -57,7 +59,7 @@ function formatDetails(details) {
 
   return items
     .map((item) =>
-      String(item)
+      formatDetail(item)
         .replace(/\r?\n/g, " ")
         .replace(/`/g, "'")
         .trim()

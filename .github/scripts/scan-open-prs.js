@@ -3,6 +3,7 @@ const { validatePR } = require("./lib/validator");
 const { syncValidationComment } = require("./lib/pr-comment");
 const {
   getErrorMessage,
+  formatDetail,
   appendStepSummary,
 } = require("./lib/validation-summary");
 const { createGitHubClient } = require("./lib/github");
@@ -44,7 +45,7 @@ function describeFailures(checks) {
           ? check.details
           : [check.details];
         const cleaned = details
-          .map((detail) => String(detail).replace(/\r?\n/g, " ").trim())
+          .map((detail) => formatDetail(detail).replace(/\r?\n/g, " ").trim())
           .filter(Boolean);
 
         if (cleaned.length > 0) {

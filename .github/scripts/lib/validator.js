@@ -240,7 +240,7 @@ function validateEntryCount(newEntries, updates, invalidAdded) {
     const details = [
       ...newEntries,
       ...updates.map((update) => update.after),
-    ];
+    ].map((entry) => `${entry.name} (${entry.url})`);
 
     return {
       passed: false,
