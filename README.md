@@ -356,6 +356,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Rix](https://hashnode.com/rix) - AI chatbot for debugging programming issues (beta).
 - [Seona AI](https://seona.usestyle.ai/new) - AI-powered SEO assistant with weekly optimization suggestions.
 - [WebCoreLab](https://webcorelab.com) - SEO and Core Web Vitals audit tool with AI-powered GEO/AEO visibility tracking.
+- [Website Redesign Preview](https://launchautomation.ai/redesign) - Preview a redesigned homepage on desktop and mobile and check a sample of the site's pages for SEO issues.
 
 ---
 
