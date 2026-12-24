@@ -265,6 +265,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Quick Image Kit](https://quickimagekit.com/) - Compress, resize, convert, crop images, and generate favicon packages in the browser.
 - [Really Good Emails](https://reallygoodemails.com/) - Curated email design inspiration for marketers.
 - [Redirect Checker](https://nutilz.com/redirect-checker) - Trace a URL's full redirect chain and see each hop's status code before you click.
+- [Redirect Ledger](https://github.com/vova12345678910/redirect-ledger-shopify-csv-preflight) - Check a Shopify redirect CSV for self-loops and conflicting destinations before importing it.
 - [Regex Tester](https://optimize-overseas.github.io/autonomousbot/tools/regex-tester.html) - Test and debug regular expressions with match highlighting.
 - [Remove Audio](https://remove-audio.com) - Strip audio from video files locally via WebAssembly — no uploads.
 - [Responsive Tool](https://responsivetool.com) - Preview a pasted URL across multiple real device viewport sizes at once — swap any pane's device instantly, test custom widths, and check behavior right at a CSS breakpoint boundary. No signup, no install.
