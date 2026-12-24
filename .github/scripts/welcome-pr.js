@@ -3,6 +3,7 @@ const { syncWelcomeComment } = require("./lib/pr-comment");
 const token = process.env.GITHUB_TOKEN;
 const repository = process.env.GITHUB_REPOSITORY;
 const prNumber = process.env.PR_NUMBER;
+const author = process.env.PR_AUTHOR;
 
 async function main() {
   if (!token || !repository || !prNumber) {
@@ -14,6 +15,7 @@ async function main() {
     token,
     repository,
     prNumber,
+    author,
   });
 }
 

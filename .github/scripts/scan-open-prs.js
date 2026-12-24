@@ -98,6 +98,7 @@ async function validateOpenPR(pr) {
       repository,
       prNumber: number,
       result,
+      author: pr.user && pr.user.login,
     });
 
     return {
@@ -118,6 +119,7 @@ async function validateOpenPR(pr) {
         checks: [],
         error: message,
       },
+      author: pr.user && pr.user.login,
     });
 
     return {

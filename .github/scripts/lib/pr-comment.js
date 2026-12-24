@@ -1,7 +1,9 @@
 const { formatDetail } = require("./validation-summary");
 
 const MARKER = "<!-- awesome-webdesign-tools-pr-validation -->";
+const PASSED_MARKER = "<!-- awesome-webdesign-tools-pr-passed -->";
 const WELCOME_MARKER = "<!-- awesome-webdesign-tools-welcome -->";
+const PASSED_LABEL = "passed";
 const BOT_LOGIN = "github-actions[bot]";
 
 async function request(token, repository, endpoint, options = {}) {
@@ -74,12 +76,20 @@ function formatError(error) {
   return formatDetails(message).join(" ") || "Unknown error";
 }
 
-function buildErrorComment(repository, error) {
+function authorMention(author) {
+  if (!author) return "";
+  const login = String(author).replace(/^@+/, "").trim();
+  return login ? `@${login}` : "";
+}
+
+function buildErrorComment(repository, error, author) {
+  const mention = authorMention(author);
+
   return [
     MARKER,
     "### ❌ Error",
     "",
-    "PR validation could not complete.",
+    `${mention ? `${mention} ` : ""}PR validation could not complete.`,
     "",
     `**What happened:** ${formatError(error)}`,
     "",
@@ -87,16 +97,17 @@ function buildErrorComment(repository, error) {
   ].join("\n");
 }
 
-function buildFailureComment(repository, result) {
+function buildFailureComment(repository, result, author) {
   const checks = Array.isArray(result.checks) ? result.checks : [];
   const failedCount = checks.filter((check) => !check.passed).length;
+  const mention = authorMention(author);
   const lines = [
     MARKER,
     "### ❌ PR validation failed",
     "",
     `${failedCount} of ${checks.length} checks failed.`,
     "",
-    "Thanks for contributing! Please fix the following issues and push again: 🛠️",
+    `Thanks for contributing${mention ? `, ${mention}` : ""}! Please fix the following issues and push again: 🛠️`,
     "",
   ];
 
@@ -120,7 +131,79 @@ function buildFailureComment(repository, result) {
   return lines.join("\n");
 }
 
-async function syncValidationComment({ token, repository, prNumber, result }) {
+async function addPassedLabel(token, repository, prNumber) {
+  const addLabel = () =>
+    request(token, repository, `/issues/${prNumber}/labels`, {
+      method: "POST",
+      body: JSON.stringify({ labels: [PASSED_LABEL] }),
+    });
+
+  try {
+    await addLabel();
+  } catch {
+    try {
+      await request(token, repository, "/labels", {
+        method: "POST",
+        body: JSON.stringify({
+          name: PASSED_LABEL,
+          color: "0e8a16",
+          description: "All PR validation checks passed",
+        }),
+      });
+    } catch {
+      // Label already exists.
+    }
+
+    await addLabel();
+  }
+}
+
+async function removePassedLabel(token, repository, prNumber) {
+  try {
+    await request(
+      token,
+      repository,
+      `/issues/${prNumber}/labels/${encodeURIComponent(PASSED_LABEL)}`,
+      { method: "DELETE" }
+    );
+  } catch {
+    // Label is not present.
+  }
+}
+
+async function syncPassedComment({ token, repository, prNumber, author }) {
+  const existing = await getExistingComments(
+    token,
+    repository,
+    prNumber,
+    PASSED_MARKER
+  );
+
+  if (existing.length > 0) {
+    return;
+  }
+
+  const mention = authorMention(author);
+  const body = [
+    PASSED_MARKER,
+    "### ✅ PR validation passed",
+    "",
+    `Congratulations${mention ? `, ${mention}` : ""}! 🎉 All validation checks passed. A maintainer will review your PR soon.`,
+  ].join("\n");
+
+  await request(token, repository, `/issues/${prNumber}/comments`, {
+    method: "POST",
+    body: JSON.stringify({ body }),
+  });
+}
+
+async function syncValidationComment({
+  token,
+  repository,
+  prNumber,
+  result,
+  author,
+}) {
   if (!token || !repository || !prNumber) {
     return;
   }
@@ -143,12 +226,22 @@ async function syncValidationComment({ token, repository, prNumber, result }) {
         );
       }
 
+      try {
+        await addPassedLabel(token, repository, prNumber);
+      } catch (error) {
+        console.error(`Warning: could not add passed label: ${error.message}`);
+      }
+
+      await syncPassedComment({ token, repository, prNumber, author });
+
       return;
     }
 
+    await removePassedLabel(token, repository, prNumber);
+
     const body = result.error
-      ? buildErrorComment(repository, result.error)
-      : buildFailureComment(repository, result);
+      ? buildErrorComment(repository, result.error, author)
+      : buildFailureComment(repository, result, author);
 
     if (existing.length > 0) {
       const [first, ...rest] = existing;
@@ -184,7 +277,12 @@ async function syncValidationComment({ token, repository, prNumber, result }) {
   }
 }
 
-async function syncWelcomeComment({ token, repository, prNumber }) {
+async function syncWelcomeComment({
+  token,
+  repository,
+  prNumber,
+  author,
+}) {
   if (!token || !repository || !prNumber) {
     return;
   }
@@ -201,9 +299,10 @@ async function syncWelcomeComment({ token, repository, prNumber }) {
       return;
     }
 
+    const mention = authorMention(author);
     const body = [
       WELCOME_MARKER,
-      "Thanks for contributing! 🎉",
+      `Thanks for contributing${mention ? `, ${mention}` : ""}! 🎉`,
       "",
       `🔍 Your PR has been received and automated validation is running now. Please make sure your change follows [CONTRIBUTING.md](https://github.com/${repository}/blob/HEAD/CONTRIBUTING.md).`,
       "",

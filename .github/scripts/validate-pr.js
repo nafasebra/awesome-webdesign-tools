@@ -8,6 +8,7 @@ const {
 
 const base = process.env.BASE_SHA;
 const head = process.env.HEAD_SHA;
+const author = process.env.PR_AUTHOR;
 
 if (!base || !head) {
   console.error("Missing BASE_SHA or HEAD_SHA.");
@@ -40,6 +41,7 @@ async function main() {
       repository: process.env.GITHUB_REPOSITORY,
       prNumber: process.env.PR_NUMBER,
       result,
+      author,
     });
 
     appendStepSummary(formatResult(result, "## PR Validation"));
@@ -70,6 +72,7 @@ async function main() {
       repository: process.env.GITHUB_REPOSITORY,
       prNumber: process.env.PR_NUMBER,
       result,
+      author,
     });
 
     appendStepSummary(formatResult(result, "## PR Validation"));
