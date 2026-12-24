@@ -107,6 +107,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ## Designs
 
+- [MotifSmith](https://motifsmith.com/) - Free browser-based pattern and pixel grid generator for crochet charts, bead crochet, and Perler bead designs.
 - [Behance](https://www.behance.net/) - Showcase and discover creative work from designers worldwide.
 - [Checklist Design](https://www.checklist.design/) - Collection of checklists for common UI/UX design patterns.
 - [Codrops](https://tympanus.net/codrops/) - Destination for web design and development inspiration and tutorials.
