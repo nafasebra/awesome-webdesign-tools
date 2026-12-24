@@ -36,6 +36,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Favicon Generator](https://favicon.io/) - Generate favicons from text, images, or emojis.
 - [FavPNG](https://favpng.com/) - Database of 16+ million free transparent PNG files.
 - [Free PNG IMG](https://freepngimg.com/) - Free PNG images, cliparts, and icons with transparent backgrounds in high quality.
+- [Heyicons](https://heyicons.vercel.app/) - 120 open-source UI icons in five styles with TypeScript React components and SVG downloads.
 - [Heroicons](https://heroicons.com/) - Beautiful hand-crafted SVG icons by the makers of Tailwind CSS.
 - [Heroicons (dev version)](https://heroicons.dev/) - MIT open source interface icons for web and app development.
 - [ICO File Inspector](https://github.com/huangluxi2026/ico-file-inspector) - Inspect ICO entries, payload ranges, and PNG/DIB dimensions with a dependency-free CLI.
