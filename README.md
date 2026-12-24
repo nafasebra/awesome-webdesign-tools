@@ -200,6 +200,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ## Utils
 
+- [BackgroundRemover.dev](https://backgroundremover.dev/) - Remove image backgrounds directly in the browser without creating an account.
 - [Free Image Merger](https://freeimagemerger.com/) - Merge 2–20 images side by side, in a grid, or freestyle. 100% free, runs in the browser, no uploads.
 - [A Box of Tools](https://abox.tools/) - 35 single-purpose file tools for images, video, audio, PDFs and text that run entirely in the browser, with nothing uploaded.
 - [All Tools Verse](https://alltoolsverse.com/) - 1,000+ free browser-based utilities for developers and designers, including code, data, text, image, document, and conversion tools. No signup required.
@@ -294,7 +295,6 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Webcode Tools](https://webcode.tools/) - Generate common website sections and components.
 - [WhatRuns](https://www.whatruns.com/) - Discover technologies used on any website.
 - [Zapsplat](https://www.zapsplat.com/) - 150,000+ free sound effects for creative projects.
-
 ## Learning
 
 - [1LOC](https://phuoc.ng/collection/1-loc/) - JavaScript utilities in one line of code.
