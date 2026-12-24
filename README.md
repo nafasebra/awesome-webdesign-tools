@@ -35,6 +35,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Font Awesome](https://fontawesome.com/search) - The internet's icon library and toolkit used by millions of designers and developers.
 - [Favicon Generator](https://favicon.io/) - Generate favicons from text, images, or emojis.
 - [FavPNG](https://favpng.com/) - Database of 16+ million free transparent PNG files.
+- [Findly.tools Favicon Generator](https://findly.tools/free-tools/favicon-generator) - Turn one image into favicon.ico, the iPhone icon, maskable app icons and the web manifest, in your browser.
 - [Free PNG IMG](https://freepngimg.com/) - Free PNG images, cliparts, and icons with transparent backgrounds in high quality.
 - [Heroicons](https://heroicons.com/) - Beautiful hand-crafted SVG icons by the makers of Tailwind CSS.
 - [Heroicons (dev version)](https://heroicons.dev/) - MIT open source interface icons for web and app development.
