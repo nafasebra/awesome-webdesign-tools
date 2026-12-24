@@ -292,6 +292,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [UUID Generator](https://dailytoolkit.app/tools/uuid-generator) - Generate random UUID v4 values, including bulk generation.
 - [VideoBGNinja](https://videobgninja.com) - Remove or replace a video background without a green screen, no watermark on the export.
 - [Webcode Tools](https://webcode.tools/) - Generate common website sections and components.
+- [Website Stack Detector](https://vuetelemetry.com/articles/what-is-a-website-built-with) - Paste a URL to see the framework, CMS, server and CDN a site is built with, no extension or sign-up.
 - [WhatRuns](https://www.whatruns.com/) - Discover technologies used on any website.
 - [Zapsplat](https://www.zapsplat.com/) - 150,000+ free sound effects for creative projects.
 
