@@ -177,6 +177,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Font Squirrel](https://www.fontsquirrel.com/) - Handpicked free fonts with commercial-use licenses.
 - [Fontsly](https://fontsly.com/) - Large collection of free fonts browsable by style, type, and author.
 - [Glyphter](https://glyphter.com/) - Create icon fonts by dragging SVGs onto a character grid.
+- [Google Fonts Checker](https://konformia.at/en/google-fonts-checker) - Shows every Google Fonts request a page makes, which theme, plugin or script triggers it, and offers the font files as a ZIP to self-host; free, no sign-up.
 - [Typescale](https://typescale.com/) - Create typography scales, generate CSS, and find inspiration.
 - [BioFontsApp](https://biofontsapp.com/?utm_source=github&utm_medium=awesome_list) - A web-based utility for generating aesthetic fonts for social media with a clean, intuitive interface.
 
