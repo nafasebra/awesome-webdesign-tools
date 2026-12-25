@@ -339,6 +339,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Uiverse](https://uiverse.io/) - Community-built UI elements copyable as HTML/CSS, Tailwind, React, or Figma.
 - [stepwise](https://ui.stepwise.studio/) - A bunch of wonderful components
 - [Bestax](https://bestax.io/) - TypeScript React components for the Bulma v1 CSS framework, with helper props for spacing, colour and typography.
+- [Oversia AI Notice](https://github.com/sentinel-governance/ai-notice) - One-line chatbot notice that tells visitors they are chatting with an AI, for plain HTML, React, Vue, Svelte and Angular, in 35 languages.
 
 ## AI
 
