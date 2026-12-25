@@ -294,6 +294,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Webcode Tools](https://webcode.tools/) - Generate common website sections and components.
 - [WhatRuns](https://www.whatruns.com/) - Discover technologies used on any website.
 - [Zapsplat](https://www.zapsplat.com/) - 150,000+ free sound effects for creative projects.
+- [phil.on PDF Compressor](https://philon.site/free-tools/compress-pdf) - Shrink PDFs with qpdf lossless packing plus selective image recompression; text stays searchable and nothing is uploaded.
 
 ## Learning
 
