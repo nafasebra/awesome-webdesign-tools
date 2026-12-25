@@ -339,6 +339,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Uiverse](https://uiverse.io/) - Community-built UI elements copyable as HTML/CSS, Tailwind, React, or Figma.
 - [stepwise](https://ui.stepwise.studio/) - A bunch of wonderful components
 - [Bestax](https://bestax.io/) - TypeScript React components for the Bulma v1 CSS framework, with helper props for spacing, colour and typography.
+- [Awesome UI Motion](https://github.com/dxstudiobiz-oss/awesome-ui-motion) - 100 zero-dependency CSS and HTML UI motion presets with exact timing tokens and copy-ready AI porting prompts for buttons, cards, text and loading states.
 
 ## AI
 
