@@ -354,6 +354,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [powerfulwebsites.online](https://powerfulwebsites.online/) - A curated directory of highly useful, viral, and hidden tools across the internet with Quiz and AI-assistant.
 - [Remorphy](https://remorphy.com/) - AI image-to-image and photo editing tool for transforming and remorphing pictures.
 - [Rix](https://hashnode.com/rix) - AI chatbot for debugging programming issues (beta).
+- [Sculta Studio](https://sculta.org/) - Browser-based pure-Rust WebAssembly 3D CAD workbench and AI 3D sculpt studio with free local parametric editing and STL/3MF/GLB/STEP export.
 - [Seona AI](https://seona.usestyle.ai/new) - AI-powered SEO assistant with weekly optimization suggestions.
 - [WebCoreLab](https://webcorelab.com) - SEO and Core Web Vitals audit tool with AI-powered GEO/AEO visibility tracking.
 
