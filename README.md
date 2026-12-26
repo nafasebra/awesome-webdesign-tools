@@ -344,6 +344,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 - [agent-qa](https://github.com/vostride/agent-qa) - Natural-language web and mobile testing with advanced memidex memory and self-improvement.
 - [AISO Tools Audit](https://aisotools.com/audit) - Check whether ChatGPT recommends your tool in its category by running five buying-intent prompts and scoring the mentions.
+- [Animate Drawings](https://animatedrawings.app) - Turn a photo of a crayon, pencil, or watercolor drawing into a 5-second 720p square MP4 video with six motion presets (Auto, Dance, Wave, Walk, Fly, Jump); runs in the browser, uses one-time credit packs with no subscription.
 - [DeepSeek Chat](https://chat.deepseek.com/) - AI chat assistant for coding and general questions.
 - [DESIGN:OS Studio](https://github.com/jangtrinh/design-os-studio) - Free, source-available interface design tool built in Rust, with a local MCP server that lets AI agents inspect and edit the open file.
 - [Hotpot.ai](https://hotpot.ai/) - AI image editor, generator, and writing tools.
