@@ -72,6 +72,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ## Colors
 
+- [AgencyX Colour Contrast Checker](https://agencyx.dev/tools/colour-contrast-checker) - Check a text and background color pair against WCAG AA and AAA, preview it, and get the nearest text color that passes AA.
 - [antvibe Colors](https://antvibe.dev/en/web-dev/colors) - Browse and copy CSS color codes in HEX, RGB, HSL, and OKLCH filtered by hue, saturation, brightness, and mood.
 - [Bada55](http://bada55.io/) - Find memorable hex color words for your CSS code.
 - [Color Contrast Checker](https://benjaminolsen.dev/contrast-checker/) - Compare solid text and background colors, preview a color pair, and check WCAG AA and AAA text contrast thresholds.
