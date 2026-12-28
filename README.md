@@ -73,6 +73,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 ## Colors
 
 - [antvibe Colors](https://antvibe.dev/en/web-dev/colors) - Browse and copy CSS color codes in HEX, RGB, HSL, and OKLCH filtered by hue, saturation, brightness, and mood.
+- [AppyGrid Color Palette Generator](https://www.appygrid.com/color-palette-generator/) - Build six color harmonies and a 50–950 OKLCH shade scale from one color, with WCAG contrast checks and Tailwind v4, CSS, SCSS or JSON export.
 - [Bada55](http://bada55.io/) - Find memorable hex color words for your CSS code.
 - [Color Contrast Checker](https://benjaminolsen.dev/contrast-checker/) - Compare solid text and background colors, preview a color pair, and check WCAG AA and AAA text contrast thresholds.
 - [Color Designer](https://colordesigner.io/tools) - Palette generator, gradient generator, and color name finder.
