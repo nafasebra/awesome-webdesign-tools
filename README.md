@@ -120,6 +120,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Design Systems Repo](https://designsystemsrepo.com/design-systems-recent/) - Curated gallery of design systems.
 - [Dribbble](https://dribbble.com/) - Community for discovering and sharing web design inspiration.
 - [Figma Community](https://www.figma.com/community) - Free design files, plugins, and resources from the Figma community.
+- [File For Freelance](https://freedl.pages.dev/) - Free downloads of design elements, templates, freeware and code, with a small number of premium items.
 - [Free CSS](https://www.free-css.com/) - 3,500+ free website templates.
 - [Free Design Resources](https://freedesignresources.net/) - Daily freebies for creatives.
 - [Free Frontend](https://freefrontend.com/) - Hand-picked code examples, tutorials, and articles.
