@@ -224,6 +224,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [CSS Tools Online](https://codebeautify.org/css-tools) - Collection of CSS utilities for common developer tasks.
 - [CurlShot](https://curlshot.com) - Capture full-page or device-sized screenshots of any website as PNG, JPEG, WebP or PDF, in the browser without an account or through an API.
 - [Cut My Image](https://cutmyimage.com/) - Split any image into rows, columns or a grid in the browser, then download the pieces one by one or as a ZIP.
+- [DeliveryNote](https://deliverynote.io/) - Free browser-only delivery note generator with printable PDF/Excel/Word blank templates, packing slip and goods received note (GRN) tools; no sign-up, no watermark, local-only storage.
 - [DevTools](https://devtools.davrapps.dev) - 16 free browser-based tools: JSON formatter, JWT decoder, regex tester, cron builder, and more.
 - [Down for Everyone or Just Me](https://downforeveryoneorjustme.com/) - Check if a website is down globally or only for you.
 - [EncodingBase64](https://encodingbase64.com/) - Base64 encoding and decoding for text, files, images, and URL-safe formats.
