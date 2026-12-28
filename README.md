@@ -81,6 +81,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Color Palette Earth](https://colorpalettes.earth/) - Daily color palette inspiration from nature.
 - [Color Picker](https://optimize-overseas.github.io/autonomousbot/tools/color-picker.html) - Free online color picker with HEX, RGB, and HSL conversion.
 - [Color Slurp](https://colorslurp.com/) - Pick, edit, and copy colors with a color picker for Mac and iOS.
+- [Color Temperature Kelvin Chart](https://blenderapi.com/render-glossary/color/color-temperature-kelvin/) - Blackbody color swatches from 1000K to 15000K with sRGB hex, linear Rec.709, and ACEScg values, exportable as CSV or JSON.
 - [ColorOf](https://colorof.app/) - Color guide for palettes with comparison and accessibility checks.
 - [ColorTools](https://colorpicker.cx/color-picker) - Free browser-based image color picker with a color wheel, palette generator, CSS gradient builder, color converter, and WCAG contrast checker.
 - [Contrast Checker](https://optimize-overseas.github.io/autonomousbot/tools/contrast-checker.html) - Check WCAG color contrast ratios for accessibility compliance.
