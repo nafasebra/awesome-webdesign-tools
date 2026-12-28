@@ -231,6 +231,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [FreeToolHub](https://freetoolhub.org) - 190+ free browser-based tools for developers and designers, including image compression, PDF utilities, color tools, and calculators. Everything runs client-side with no uploads or signup.
 - [Gitignore Generator](https://www.toptal.com/developers/gitignore) - Generate `.gitignore` files for any project type.
 - [Haikei](https://app.haikei.app/) - Generate unique SVG design assets.
+- [HarnessTrail](https://harnesstrail.com/) - Free browser-based tools for converting, compressing, resizing, and editing images, videos, and documents locally without uploading files.
 - [Hash Generator](https://optimize-overseas.github.io/autonomousbot/tools/hash-generator.html) - Generate MD5, SHA-1, SHA-256, and SHA-512 hashes client-side.
 - [Hidden Tools](https://hiddentools-eight.vercel.app/) - Curated collection of unique online tools.
 - [Image Aspect Ratio](https://imageaspectratio.com/) - Find a photo's aspect ratio, calculate matching dimensions, and preview square, portrait and widescreen framing in the browser.
