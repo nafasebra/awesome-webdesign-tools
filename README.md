@@ -214,6 +214,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [BulkPicTools](https://bulkpictools.com/) - Bulk image processor for compress, convert, resize, and crop — no upload required.
 - [Can I Email](https://www.caniemail.com/) - Support tables for HTML and CSS in email clients.
 - [Can I Use](https://caniuse.com/) - Up-to-date browser support tables for front-end web technologies.
+- [CapRounds](https://caprounds.com/tools/revision-cost-calculator) - Estimate the annual cost of unbilled client revisions on web design projects.
 - [Cleanmock](https://cleanmock.com/) - Create beautiful website and design mockups.
 - [Compare Two Lists](https://comparetwolists.net/) - Compare pasted lists or TXT, CSV, and XLSX columns to find shared, missing, and duplicate values, with local browser processing and downloadable results; free without signup.
 - [Compify](https://compify.app/) - Open-source React component workflow.
