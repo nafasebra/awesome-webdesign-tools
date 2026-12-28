@@ -104,6 +104,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Tailwind CSS Color Explorer](https://devtools.davrapps.dev/en/tailwind-colors) - Browse the Tailwind CSS v4 palette with live component previews.
 - [Visualise OKLCH](https://visualise-oklch.shreyam1008.com.np/) - Inline OKLCH color previews and native color-picker editing for VS Code and compatible editors.
 - [WebGradients](https://webgradients.com/) - Free collection of 180 linear gradients for website backgrounds.
+- [TheFaceRatio 12-Season Color Analysis](https://thefaceratio.com/seasonal-color-analysis) - Free browser-local OKLab undertone and 12-season personal color palette analyzer with zero photo uploads and no sign-up required.
 
 ## Designs
 
