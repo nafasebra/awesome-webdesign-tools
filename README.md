@@ -85,6 +85,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [ColorTools](https://colorpicker.cx/color-picker) - Free browser-based image color picker with a color wheel, palette generator, CSS gradient builder, color converter, and WCAG contrast checker.
 - [Contrast Checker](https://optimize-overseas.github.io/autonomousbot/tools/contrast-checker.html) - Check WCAG color contrast ratios for accessibility compliance.
 - [Contrast Fixer](https://artigram.cafeboon.com/p/vdx8b4n) - Type two colors to get the exact WCAG contrast ratio and the nearest color that passes. I built it.
+- [CoolColor Space HEX to Tailwind](https://coolcolor.space/hex-to-tailwind) - Find the closest Tailwind CSS v4 or v3.4 color class for a HEX, RGB or HSL color, ranked by CIEDE2000, or turn a pasted palette into an @theme block.
 - [CSS Gradient](https://cssgradient.io/) - Create colorful gradient backgrounds for websites, blogs, and social profiles.
 - [CSS Gradient Generator](https://dailytoolkit.app/tools/css-gradient-generator) - Create CSS gradients with a visual editor and copy code instantly.
 - [Easing Gradient](https://larsenwork.com/easing-gradients) - Supercharge gradients with non-linear color mix and custom color spaces.
