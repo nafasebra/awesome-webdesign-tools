@@ -295,6 +295,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Webcode Tools](https://webcode.tools/) - Generate common website sections and components.
 - [WhatRuns](https://www.whatruns.com/) - Discover technologies used on any website.
 - [Zapsplat](https://www.zapsplat.com/) - 150,000+ free sound effects for creative projects.
+- [Zumpo Aspect Ratio Calculator](https://zumpo.io/tools/aspect-ratio-calculator) - Compare center crops across five frames and check how many pixels each edge loses before placing text.
 
 ## Learning
 
