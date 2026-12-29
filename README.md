@@ -294,6 +294,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [VideoBGNinja](https://videobgninja.com) - Remove or replace a video background without a green screen, no watermark on the export.
 - [Webcode Tools](https://webcode.tools/) - Generate common website sections and components.
 - [WhatRuns](https://www.whatruns.com/) - Discover technologies used on any website.
+- [Wix Blog Export Converter](https://prometheus-maker.github.io/wix-blog-export/) - Convert a Wix blog RSS feed into a WordPress WXR file, Markdown ZIP or CSV in the browser.
 - [Zapsplat](https://www.zapsplat.com/) - 150,000+ free sound effects for creative projects.
 
 ## Learning
