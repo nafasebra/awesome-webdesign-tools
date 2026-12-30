@@ -255,6 +255,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [OneLang](https://ide.onelang.io/) - Convert code between programming languages.
 - [Password Generator](https://dailytoolkit.app/tools/password-generator) - Generate strong, random passwords with customizable length and character sets.
 - [PhotoToLaser](https://www.phototolaser.com/) - Free browser-based photo-to-laser prep tool for 1-bit Jarvis dithering and true 16-bit 3D relief depth maps, processed 100% locally with no signup.
+- [LilUtils Image Compressor](https://lilutils.com/creator/image-compressor) - Compress images in the browser and compare results using three sample PNGs.
 - [pic2svg](https://pic2svg.com/) - Convert PNG/JPG images to editable SVG vectors with a side-by-side trace preview (vtracer engine); trace and preview are free, file downloads are part of the Pro tier.
 - [Pic2Vector](https://pic2vector.com/) - Convert PNG/JPG/WebP images to color-layered SVG in the browser (vtracer compiled to WebAssembly); images are not uploaded and the SVG download is free with no watermark.
 - [Pixelate Image](https://www.pixelateimage.co/) - Pixelate images instantly in the browser.
