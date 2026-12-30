@@ -356,6 +356,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Remorphy](https://remorphy.com/) - AI image-to-image and photo editing tool for transforming and remorphing pictures.
 - [Rix](https://hashnode.com/rix) - AI chatbot for debugging programming issues (beta).
 - [Seona AI](https://seona.usestyle.ai/new) - AI-powered SEO assistant with weekly optimization suggestions.
+- [VideoTranslator.org](https://videotranslator.org/tools/srt-translator) - Translate SRT, VTT, and ASS subtitle files with preserved timestamps and localize videos into 31 languages with subtitles, AI voice dubbing, and a remote MCP server.
 - [WebCoreLab](https://webcorelab.com) - SEO and Core Web Vitals audit tool with AI-powered GEO/AEO visibility tracking.
 
 ---
