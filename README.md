@@ -282,6 +282,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Tool Kumar](https://tools.vikasmaur.com/) - Free browser-based JSON viewer, formatter, validator, repair and comparison tool with tree and table views.
 - [ToolArks](https://toolarks.com) - Privacy-first toolbox with image compression and JSON formatting — 100% local.
 - [ToolBox](https://www.toolbox-kit.com) - 170+ client-side tools for developers and designers.
+- [ToolConv](https://toolconv.com/) - Free suite of 50 browser-local utilities for developers and designers, including AVIF/WebP/HEIC conversion, PDF tools, SVG editor, screenshot beautifier, and JSON/SQL formatters with zero uploads.
 - [ToolCraft SVG to PNG](https://toolcraftbox.com/en/tools/svg-to-png) - Convert SVG vector graphics to PNG in the browser, with no upload or signup.
 - [Toolio](https://toolio.pongvn.com) - 195 free browser tools including PDF, image, converter, and developer utilities — most run client-side with no upload.
 - [Toolkoa](https://toolkoa.com) - 230 free tools for images, PDF, CSS, colors and development that run entirely in the browser, with nothing uploaded.
