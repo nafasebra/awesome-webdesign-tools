@@ -252,6 +252,7 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 - [Olutil](https://olutil.com/) - 500+ free browser-based utilities across 23 categories (developer, image, PDF, finance, home, travel and more). No sign-up; everything runs locally.
 - [Olutil Dev Tools](https://dev.olutil.com/) - Free browser-based developer utilities: JSON, JWT, regex, diff, hashes, cron, QR. 100% client-side.
 - [Olutil Image Tools](https://image.olutil.com/) - Resize, compress, convert (HEIC/SVG/BMP/GIF), crop and remove backgrounds in the browser. No uploads.
+- [One Million Tools Table Image to Excel](https://onemilliontools.com/image/image-table-to-excel) - Turn a screenshot of a table into an editable Excel file in the browser, keeping merged cells, headers, colours and borders.
 - [OneLang](https://ide.onelang.io/) - Convert code between programming languages.
 - [Password Generator](https://dailytoolkit.app/tools/password-generator) - Generate strong, random passwords with customizable length and character sets.
 - [PhotoToLaser](https://www.phototolaser.com/) - Free browser-based photo-to-laser prep tool for 1-bit Jarvis dithering and true 16-bit 3D relief depth maps, processed 100% locally with no signup.
